@@ -26,7 +26,7 @@ trap 'rm -rf "$tmp"' EXIT
 tools=(
   "just|https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-unknown-linux-musl.tar.gz|409044617b6f06517c1035e55ca38c8c856ff8b650e41bc2aa1ef82d5903a23e|just"
   "actionlint|https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz|8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8|actionlint"
-  "typos|https://github.com/crate-ci/typos/releases/download/v1.52.2/typos-v1.52.2-x86_64-unknown-linux-musl.tar.gz|3b13d1291281d39d01822e54035636487a7a0f228e70097899b1e33aeb0e7e93|typos"
+  "typos|https://github.com/crate-ci/typos/releases/download/v1.53.0/typos-v1.53.0-x86_64-unknown-linux-musl.tar.gz|e9f7ad767336661a22b4977e929bdb8fef3d3d1ddb630e0cace651058e762681|typos"
   "editorconfig-checker|https://github.com/editorconfig-checker/editorconfig-checker/releases/download/v4.0.2/editorconfig-checker-linux-amd64.tar.gz|44efaef3ed14c6ab52eb87481d78e5e5c204796dccf26e2f4598a61ba17f8003|editorconfig-checker"
   "gitleaks|https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz|551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb|gitleaks"
   "pinact|https://github.com/suzuki-shunsuke/pinact/releases/download/v5.0.2/pinact_linux_amd64.tar.gz|7f003d8f51e984c2264d2009d430e3e0e87ae404a0e2dc2a9a277b0f731bf5b7|pinact"
