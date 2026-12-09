@@ -182,7 +182,7 @@ mod imp {
         toast.SetGroup(&HSTRING::from(GROUP))?;
         let ticks = (expires_at_unix as i64 + EPOCH_DIFF) * 10_000_000;
         let expiry: IReference<DateTime> = PropertyValue::CreateDateTime(DateTime {
-            UniversalTime: ticks,
+            universal_time: ticks,
         })?
         .cast()?;
         toast.SetExpirationTime(&expiry)?;

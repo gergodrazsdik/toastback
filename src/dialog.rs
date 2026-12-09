@@ -76,10 +76,10 @@ mod imp {
     };
     use windows::Win32::System::LibraryLoader::GetModuleHandleW;
     use windows::Win32::UI::Controls::{
-        LIM_LARGE, LoadIconMetric, TASKDIALOG_BUTTON, TASKDIALOG_NOTIFICATIONS, TASKDIALOGCONFIG,
-        TASKDIALOGCONFIG_0, TD_ERROR_ICON, TD_INFORMATION_ICON, TD_WARNING_ICON,
-        TDCBF_CLOSE_BUTTON, TDF_ALLOW_DIALOG_CANCELLATION, TDF_USE_COMMAND_LINKS,
-        TDF_USE_HICON_MAIN, TDN_CREATED, TaskDialogIndirect,
+        LIM_LARGE, LoadIconMetric, TASKDIALOG_BUTTON, TASKDIALOGCONFIG, TASKDIALOGCONFIG_0,
+        TD_ERROR_ICON, TD_INFORMATION_ICON, TD_WARNING_ICON, TDCBF_CLOSE_BUTTON,
+        TDF_ALLOW_DIALOG_CANCELLATION, TDF_USE_COMMAND_LINKS, TDF_USE_HICON_MAIN, TDN_CREATED,
+        TaskDialogIndirect,
     };
     use windows::Win32::UI::WindowsAndMessaging::{
         DestroyIcon, FLASHW_ALL, FLASHW_TIMERNOFG, FLASHWINFO, FlashWindowEx, HICON, HWND_TOPMOST,
@@ -182,12 +182,13 @@ mod imp {
     /// Bring the new dialog to the user's attention: it may have been started in the background.
     unsafe extern "system" fn on_notify(
         hwnd: HWND,
-        msg: TASKDIALOG_NOTIFICATIONS,
+        msg: u32,
         _w: WPARAM,
         _l: LPARAM,
         _data: isize,
     ) -> windows::core::HRESULT {
-        if msg == TDN_CREATED {
+        // PFTASKDIALOGCALLBACK passes the notification as a u32; TDN_* are i32 newtypes
+        if msg == TDN_CREATED.0 as u32 {
             // SAFETY: hwnd is the dialog window TaskDialogIndirect hands us; the icon is resource 1
             // of this exe (res/toastback.rc).
             unsafe {
