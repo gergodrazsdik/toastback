@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   it to `~/.claude/skills/toastback/` in each distro that gets the shim, and later installs and upgrades keep it
   current; `install --no-skill` removes it. `uninstall` removes it, and `doctor` checks it.
 
+### Changed
+
+- The winget manifest uses schema 1.28.0 and leaves out `DisplayVersion`, which equals the package version, as
+  winget-pkgs asks.
+
 ## [1.5.0] - 2026-11-26
 
 ### Added
