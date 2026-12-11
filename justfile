@@ -206,17 +206,19 @@ winget-setup:
 winget-manifest version:
     scripts/winget.sh manifest {{ version }}
 
-# Install this build through winget from a local manifest, check it, uninstall it, then reinstall for this distro
+# Install this build through winget from a local manifest, check it, uninstall it, then reinstall it as before
 [group('winget')]
-[confirm('This uninstalls toastback on this machine, tests winget, then runs `just install`. Continue? [y/N]')]
+[confirm('This uninstalls toastback on this machine, tests winget, then reinstalls this build as it was installed. Continue? [y/N]')]
 winget-test: build
-    status=0; scripts/winget.sh test-local || status=$?; just install; exit "$status"
+    scripts/keep-install.sh save
+    status=0; scripts/winget.sh test-local || status=$?; scripts/keep-install.sh restore {{ exe }}; exit "$status"
 
 # The same with a published release, before submitting it
 [group('winget')]
-[confirm('This uninstalls toastback on this machine, tests winget, then runs `just install`. Continue? [y/N]')]
+[confirm('This uninstalls toastback on this machine, tests winget, then reinstalls this build as it was installed. Continue? [y/N]')]
 winget-test-release version: build
-    status=0; scripts/winget.sh test-release {{ version }} || status=$?; just install; exit "$status"
+    scripts/keep-install.sh save
+    status=0; scripts/winget.sh test-release {{ version }} || status=$?; scripts/keep-install.sh restore {{ exe }}; exit "$status"
 
 # First submission only: open the PR that adds the package to microsoft/winget-pkgs
 [group('winget')]
@@ -310,8 +312,9 @@ scoop-setup:
 scoop-manifest version:
     scripts/scoop.sh manifest {{ version }}
 
-# Install this build through scoop from a local manifest, update it, uninstall it, then reinstall for this distro
+# Install this build through scoop from a local manifest, update it, uninstall it, then reinstall it as before
 [group('scoop')]
-[confirm('This uninstalls toastback on this machine, tests scoop, then runs `just install`. Continue? [y/N]')]
+[confirm('This uninstalls toastback on this machine, tests scoop, then reinstalls this build as it was installed. Continue? [y/N]')]
 scoop-test: build
-    status=0; scripts/scoop.sh test-local || status=$?; just install; exit "$status"
+    scripts/keep-install.sh save
+    status=0; scripts/scoop.sh test-local || status=$?; scripts/keep-install.sh restore {{ exe }}; exit "$status"

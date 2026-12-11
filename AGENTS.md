@@ -36,7 +36,7 @@ skills/toastback/    SKILL.md, the agent skill: embedded by src/skill.rs (`toast
 res/                 the Windows resources (manifest, icon, version info), status icons, the WSL shim and notify-send wrapper templates
 examples/            example specs; src/examples.rs registers them as built-in or repo-only
 scripts/             install.sh (release asset), bump.sh, package.sh, winget.sh, scoop.sh, make-icon.sh, with-tool.sh,
-                     check-spdx.sh, install-ci-tools.sh, tool-updates.sh, github-settings.sh
+                     check-spdx.sh, install-ci-tools.sh, tool-updates.sh, github-settings.sh, keep-install.sh
 packaging/winget/    the winget manifest templates
 packaging/scoop/     the Scoop manifest template (the bucket is gergodrazsdik/scoop-bucket)
 docs/plan.md         the original plan

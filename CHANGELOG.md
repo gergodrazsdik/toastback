@@ -19,6 +19,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The winget manifest uses schema 1.28.0 and leaves out `DisplayVersion`, which equals the package version, as
   winget-pkgs asks.
 
+### Fixed
+
+- `just winget-test`, `winget-test-release` and `scoop-test` reinstall the build as it was installed before (the
+  same distros and users, agent skill, notify-send choice and PATH entry) instead of for the current distro only.
+
 ## [1.5.0] - 2026-11-26
 
 ### Added
