@@ -82,7 +82,7 @@ release_manifest() {
 }
 
 check_local_manifests_enabled() {
-  winget.exe settings export </dev/null | grep -q '"LocalManifestFiles":true' || die "local manifests are off. In an
+  winget.exe settings export </dev/null | grep '"LocalManifestFiles":true' >/dev/null || die "local manifests are off. In an
   elevated (administrator) prompt on Windows, once:  winget settings --enable LocalManifestFiles"
 }
 
@@ -93,7 +93,7 @@ reg_exists() {
 # Is this distro the default one, which a first install from Windows writes the shim to?
 this_distro_is_default() {
   wsl.exe -l -v </dev/null | iconv -f UTF-16LE -t UTF-8 | tr -d '\r' |
-    grep -q "^\* *${WSL_DISTRO_NAME:-unknown} "
+    grep "^\* *${WSL_DISTRO_NAME:-unknown} " >/dev/null
 }
 
 # The whole cycle against a manifest in $1: clean slate, install, check, uninstall, check.

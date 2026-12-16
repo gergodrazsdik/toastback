@@ -58,13 +58,13 @@ reg_exists() {
 
 this_distro_is_default() {
   wsl.exe -l -v </dev/null | iconv -f UTF-16LE -t UTF-8 | tr -d '\r' |
-    grep -q "^\* *${WSL_DISTRO_NAME:-unknown} "
+    grep "^\* *${WSL_DISTRO_NAME:-unknown} " >/dev/null
 }
 
 # Is toast $1 in the notification center?
 in_center() {
   powershell.exe -NoProfile -Command "[void][Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime]; @([Windows.UI.Notifications.ToastNotificationManager]::History.GetHistory('Toastback') | Where-Object { \$_.Tag -eq '$1' }).Count" </dev/null |
-    tr -d '\r' | grep -qx 1
+    tr -d '\r' | grep -x 1 >/dev/null
 }
 
 # render VERSION URL SHA256 OUT: write the manifest

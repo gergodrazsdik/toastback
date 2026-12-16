@@ -56,7 +56,7 @@ sed -i "/^name = \"toastback\"\$/{n;s/^version = \".*\"/version = \"$version\"/}
 grep -q "^## \[$version\] - $today\$" CHANGELOG.md || die "couldn't add the [$version] heading to CHANGELOG.md"
 grep -q "^\[$version\]: " CHANGELOG.md || die "couldn't add the [$version] link to CHANGELOG.md"
 grep -q "^version = \"$version\"\$" Cargo.toml || die "couldn't set the version in Cargo.toml"
-grep -A1 -x 'name = "toastback"' Cargo.lock | grep -qx "version = \"$version\"" ||
+grep -A1 -x 'name = "toastback"' Cargo.lock | grep -x "version = \"$version\"" >/dev/null ||
   die "couldn't set the version in Cargo.lock"
 
 echo "bumped to $version: review with 'git diff', then commit and open a PR"
