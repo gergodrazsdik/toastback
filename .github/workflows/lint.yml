@@ -26,7 +26,7 @@ jobs:
       # `just tool-updates` reports these.
       YAMLLINT_VERSION: "1.38.0"
       ZIZMOR_VERSION: "1.33.1"
-      MARKDOWNLINT_CLI2_VERSION: "0.24.2"
+      MARKDOWNLINT_CLI2_VERSION: "0.25.0"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
