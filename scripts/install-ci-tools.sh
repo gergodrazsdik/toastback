@@ -24,10 +24,10 @@ trap 'rm -rf "$tmp"' EXIT
 
 # name|url|sha256|file name of the binary inside the archive, or "-" when the download is the binary itself
 tools=(
-  "just|https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-unknown-linux-musl.tar.gz|409044617b6f06517c1035e55ca38c8c856ff8b650e41bc2aa1ef82d5903a23e|just"
+  "just|https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-x86_64-unknown-linux-musl.tar.gz|c8f0c3c43a4ad4061857a491dce23427f2828f24cff2ebb6dd8d8024ba79a131|just"
   "actionlint|https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz|8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8|actionlint"
   "typos|https://github.com/crate-ci/typos/releases/download/v1.53.0/typos-v1.53.0-x86_64-unknown-linux-musl.tar.gz|e9f7ad767336661a22b4977e929bdb8fef3d3d1ddb630e0cace651058e762681|typos"
-  "editorconfig-checker|https://github.com/editorconfig-checker/editorconfig-checker/releases/download/v4.0.2/editorconfig-checker-linux-amd64.tar.gz|44efaef3ed14c6ab52eb87481d78e5e5c204796dccf26e2f4598a61ba17f8003|editorconfig-checker"
+  "editorconfig-checker|https://github.com/editorconfig-checker/editorconfig-checker/releases/download/v4.1.0/editorconfig-checker-linux-amd64.tar.gz|2f83e123eaa339172d06548ed726a969d774965b4ddc76cad314959080c2337e|editorconfig-checker"
   "gitleaks|https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz|551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb|gitleaks"
   "pinact|https://github.com/suzuki-shunsuke/pinact/releases/download/v5.0.2/pinact_linux_amd64.tar.gz|7f003d8f51e984c2264d2009d430e3e0e87ae404a0e2dc2a9a277b0f731bf5b7|pinact"
   "shellcheck|https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz|28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754|shellcheck"
